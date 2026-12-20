@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f9d8e6;
+      color: #5a2a42;
+      padding: 20px;
+    }
+    h1.brand {
+      text-align: center;
+      color: #e87fa9;
+      margin: 0 0 20px;
+      font-size: 28px;
+    }
+    .layout {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel, .card {
+      background: #fff8fb;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(180, 90, 130, 0.14);
+    }
+    .card {
+      border: 2px dashed #f4a8c7;
+      text-align: center;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 4px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #f0c2d5;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .card-title {
+      color: #e47aa6;
+      font-size: 32px;
+      margin: 8px 0 6px;
+      cursor: pointer;
+    }
+    .mascot {
+      font-size: 52px;
+      margin: 12px 0;
+    }
+    .box {
+      background: #fff;
+      border: 1px solid #f6d5e3;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .msg {
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #ff8db9, #ff6fa8);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .envelope {
+      width: 180px;
+      height: 110px;
+      margin: 14px auto 6px;
+      border-radius: 14px;
+      background: #ff7fb2;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      cursor: pointer;
+    }
+    .secret-text {
+      display: none;
+      margin-top: 8px;
+      color: #7c3b5b;
+      font-weight: 600;
+    }
+    .secret-text.open { display: block; }
+    #playerWrap { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1 class="brand">♡ Birthday Studio ♡</h1>
+
+  <div class="layout">
+    <div class="panel">
+      <strong>✦ เลือกเทมเพลตและปรับแต่ง</strong>
+
+      <label for="toInput">ชื่อคนรับ</label>
+      <input id="toInput" placeholder="เช่น น้องมายด์" />
+
+      <label for="titleInput">หัวข้อ</label>
+      <input id="titleInput" value="Happy Birthday!" />
+
+      <label for="msgInput">ข้อความอวยพร</label>
+      <textarea id="msgInput">สุขสันต์วันเกิดนะ 🎂
+ขอให้ปีนี้เป็นปีที่ใจดีกับเธอ มีแต่เรื่องดี ๆ เข้ามา
+ขอให้ทุกวันที่ผ่านไปมีความสุขนะ ♡</textarea>
+
+      <label for="secretInput">ข้อความพิเศษในซอง</label>
+      <input id="secretInput" placeholder="พิมพ์ข้อความลับในซองจดหมาย" />
+
+      <label for="ytInput">ลิงก์ YouTube เพลง</label>
+      <input id="ytInput" placeholder="https://youtu.be/..." />
+
+      <label for="songInput">ชื่อเพลง</label>
+      <input id="songInput" value="เพลงพิเศษสำหรับวันนี้" />
+
+      <label for="fromInput">ลงชื่อจาก</label>
+      <input id="fromInput" placeholder="ชื่อผู้ส่ง" />
+
+      <label for="mascotInput">มาสคอต</label>
+      <select id="mascotInput">
+        <option value="🐻">🐻 หมี</option>
+        <option value="🐰">🐰 กระต่าย</option>
+        <option value="🐱">🐱 แมว</option>
+        <option value="🐶">🐶 หมา</option>
+        <option value="🐧">🐧 เพนกวิน</option>
+        <option value="🦊">🦊 จิ้งจอก</option>
+        <option value="🐼">🐼 แพนด้า</option>
+        <option value="🐥">🐥 ลูกเจี๊ยบ</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2 id="titleView" class="card-title">Happy Birthday!</h2>
+      <div id="toView">ถึง คนพิเศษ ♡</div>
+      <div style="font-size:12px;opacity:.8;">♡ แตะหัวข้อเพื่อเล่นเอฟเฟกต์ ♡</div>
+      <div id="mascotView" class="mascot">🐻</div>
+
+      <div class="box">
+        <div style="font-size:12px;opacity:.75;">♫ NOW PLAYING</div>
+        <div id="songView" style="font-weight:700;margin:4px 0;">เพลงพิเศษสำหรับวันนี้</div>
+        <button class="btn" type="button" id="playBtn">▶ เปิดเพลง</button>
+        <div id="playerWrap"></div>
+      </div>
+
+      <div class="box msg" id="msgView"></div>
+
+      <button class="btn" type="button" id="hbdBtn">🎉 กดตรงนี้เลย HBD! 🎉</button>
+      <div id="hbdNotice" style="margin-top:8px;font-weight:700;"></div>
+
+      <div class="envelope" id="envBtn" title="แตะซองจดหมายเพื่ออ่านข้อความพิเศษ">💌</div>
+      <div style="font-size:12px;opacity:.8;">แตะซองจดหมายเพื่ออ่านข้อความพิเศษ</div>
+      <div class="secret-text" id="secretView"></div>
+
+      <div id="fromView" style="margin-top:14px;font-size:13px;opacity:.85;"></div>
+    </div>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    function sync() {
+      el("titleView").textContent = el("titleInput").value || "Happy Birthday!";
+      el("toView").textContent = "ถึง " + (el("toInput").value || "คนพิเศษ") + " ♡";
+      el("msgView").textContent = el("msgInput").value.replace(/\\n/g, "\n");
+      el("songView").textContent = el("songInput").value || "เพลงพิเศษสำหรับวันนี้";
+      el("mascotView").textContent = el("mascotInput").value;
+      el("secretView").textContent = el("secretInput").value || "ขอให้สมหวังในทุกเรื่องที่ตั้งใจนะ ♡";
+      el("fromView").textContent = el("fromInput").value ? "จาก " + el("fromInput").value : "";
+    }
+
+    ["toInput", "titleInput", "msgInput", "secretInput", "songInput", "fromInput", "mascotInput"]
+      .forEach((id) => el(id).addEventListener("input", sync));
+
+    el("envBtn").addEventListener("click", () => {
+      el("secretView").classList.toggle("open");
+    });
+
+    el("hbdBtn").addEventListener("click", () => {
+      el("hbdNotice").textContent = "สุขสันต์วันเกิดนะ! 🎉";
+    });
+
+    el("playBtn").addEventListener("click", () => {
+      const raw = el("ytInput").value.trim();
+      const match = raw.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
+      if (!match) {
+        el("playerWrap").textContent = "กรุณาวางลิงก์ YouTube ที่ถูกต้องก่อนกดเปิดเพลง";
+        return;
+      }
+      el("playerWrap").innerHTML =
+        `<iframe width="100%" height="200" style="border:0;border-radius:12px;" src="https://youtube.com{match[1]}" allowfullscreen></iframe>`;
+    });
+
+    sync();
+  </script>
+</body>
+</html>
